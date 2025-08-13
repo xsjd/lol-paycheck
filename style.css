@@ -1,0 +1,161 @@
+:root {
+    --primary-color: #0078D4;
+    --secondary-color: #6B7280;
+    --accent-color: #3A86FF;
+    --background-color: #F9FAFB;
+    --card-background: #FFFFFF;
+    --text-color: #111827;
+    --border-color: #E5E7EB;
+    --success-color: #10B981;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--background-color);
+    color: var(--text-color);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 800px;
+    background-color: var(--card-background);
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.container:hover {
+    transform: translateY(-5px);
+}
+
+header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 20px;
+}
+
+.settings {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.setting-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.setting-item label {
+    font-weight: 500;
+}
+
+.setting-item input {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+main {
+    padding: 30px;
+}
+
+.display-area {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.time-money-display {
+    font-size: 36px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.time-money-display #timeLeft {
+    color: var(--primary-color);
+    font-size: 56px;
+    transition: all 0.5s ease;
+}
+
+.time-money-display #timeLeft.running-out {
+    color: #EF4444;
+    animation: pulse 1s infinite;
+}
+
+.time-money-display #earnedMoney {
+    color: var(--success-color);
+    transition: all 0.5s ease;
+}
+
+.time-money-display #earnedMoney.updated {
+    transform: scale(1.2);
+    text-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+}
+
+.separator {
+    color: var(--secondary-color);
+}
+
+@media (max-width: 600px) {
+    .settings {
+        flex-direction: column;
+    }
+    .time-money-display {
+        font-size: 36px;
+    }
+    .time-left-display {
+        font-size: 20px;
+    }
+}
+
+/* 动画效果 */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.pulse-animation {
+    animation: pulse 1s ease-in-out;
+}
+
+/* 金币动画 */
+#coin-container {
+    position: relative;
+    height: 100px;
+    overflow: hidden;
+}
+
+.coin {
+    position: absolute;
+    top: -50px;
+    font-size: 30px;
+    color: #FFD700;
+    animation: fall 1s ease-in-out forwards;
+    text-shadow: 0 0 5px rgba(255, 215, 0, 0.7);
+}
+
+@keyframes fall {
+    0% { top: -50px; transform: rotate(0deg) scale(0.5); opacity: 0; }
+    20% { top: 20px; transform: rotate(180deg) scale(1); opacity: 1; }
+    80% { top: 60px; transform: rotate(360deg) scale(1); opacity: 1; }
+    100% { top: 80px; transform: rotate(540deg) scale(0.5); opacity: 0; }
+}
